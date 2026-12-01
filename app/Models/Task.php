@@ -44,6 +44,6 @@ class Task extends Model
      */
     protected $casts = [
         'status' => 'boolean',
-        'due_date',
+        'due_date'=> 'date',
     ];
 }

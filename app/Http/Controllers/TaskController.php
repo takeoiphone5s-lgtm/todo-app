@@ -51,6 +51,7 @@ class TaskController extends Controller
     {
         Task::create([
             'name'   => $request->validated('name'),
+             'due_date' => $request->validated('due_date'),
             'status' => false,
         ]);
 
@@ -91,6 +92,7 @@ class TaskController extends Controller
     public function update(TaskRequest $request, Task $task): RedirectResponse
     {
         $task->name = $request->validated('name');
+        $task->due_date = $request->validated('due_date');
         $task->save();
 
         return redirect()

@@ -11,14 +11,19 @@ return new class extends Migration
      *
      * @return void
      */
-   public function up()
+    public function up()
 {
     Schema::table('tasks', function (Blueprint $table) {
         $table->date('due_date')->nullable()->after('name');
     });
 }
 
-public function down()
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
 {
     Schema::table('tasks', function (Blueprint $table) {
         $table->dropColumn('due_date');

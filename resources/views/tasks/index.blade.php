@@ -17,6 +17,7 @@
             @csrf
             <div class="form-row">
                 <input type="text" name="name" value="{{ old('name') }}" placeholder="洗濯物をたたむ...">
+                <input type="date" name="due_date">
                 <button type="submit">追加する</button>
             </div>
             @error('name')
@@ -35,8 +36,9 @@
                 <th>タスク</th>
                 <th>登録日時</th>
                 <th></th>
+                <th>期限</th>
                 <th></th>
-            </tr>
+
         </thead>
         <tbody>
             @foreach ($tasks as $task)
@@ -44,8 +46,6 @@
                     <td>{{ $task->name }}</td>
                     <td class="muted">{{ $task->created_at->format('Y/m/d H:i') }}</td>
                     <td class="actions">
-                        
-                        <input type="date" name="due_date">
 
                         <form action="{{ route('tasks.complete', $task->id) }}" method="post">
                             @csrf
@@ -62,6 +62,9 @@
                             <button type="submit" class="btn-danger btn-sm">削除</button>
                         </form>
                         
+                    </td>
+                    <td class="muted">
+                         {{ $task->due_date?->format('Y/m/d') ?? '未定めう' }}
                     </td>
                     
                 </tr>
